@@ -30,8 +30,18 @@ A production-deployed Netflix-style streaming UI with GPT-powered movie discover
 | Frontend     | React 18, React Router 6, Redux Toolkit, React-Redux        |
 | Styling      | Tailwind CSS                                                |
 | Auth         | Firebase Authentication                                     |
-| Data         | TMDB REST API, custom GPT proxy service                     |
+| Backend      | Node.js, Express, OpenAI SDK, node-fetch, CORS              |
+| Data         | TMDB REST API, OpenAI GPT-3.5-turbo                         |
 | Tooling      | Create React App, GitHub Actions, Firebase Hosting / Render |
+
+## Repo layout
+
+```
+.
+├── src/        React frontend (Redux, routes, components, hooks)
+├── public/     Static assets, including the logo
+└── server/     Express backend that proxies TMDB and calls OpenAI
+```
 
 ## Feature tour
 
@@ -45,9 +55,12 @@ A production-deployed Netflix-style streaming UI with GPT-powered movie discover
 - Routing is centralized in `App.js` with two top-level routes; auth state in Redux gates the browse experience.
 - Movie fetches live in custom hooks, keeping components declarative and easy to test.
 - The GPT search dispatches a single async chain — fetch GPT suggestions → split → parallel TMDB lookups — and surfaces a loading state throughout.
+- The Express backend keeps the OpenAI and TMDB API keys server-side, so the React bundle never exposes them. The frontend talks to a single `REACT_APP_SERVER_URL` and the backend handles fan-out.
 - Secrets (Firebase, backend URL) are read from environment variables; nothing sensitive ships in the bundle.
 
 ## Run locally
+
+**Frontend** (root):
 
 ```bash
 git clone <repo-url>
@@ -56,11 +69,27 @@ npm ci
 npm start
 ```
 
-Required environment variables (`.env`):
+`.env` at the root:
 
 ```
 REACT_APP_FIREBASE_API_KEY=...
-REACT_APP_SERVER_URL=...   # backend that proxies OpenAI + TMDB
+REACT_APP_SERVER_URL=http://localhost:8080
+```
+
+**Backend** (in a second terminal):
+
+```bash
+cd server
+npm install
+node index.js
+```
+
+`server/.env`:
+
+```
+PORT=8080
+REACT_APP_TMDB_KEY=...        # TMDB v4 read access token
+REACT_APP_OPENAPI_KEY=...     # OpenAI API key
 ```
 
 ## About me

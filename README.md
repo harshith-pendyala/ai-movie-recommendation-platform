@@ -1,6 +1,12 @@
-# AI Movie Recommendation Platform
+<p align="center">
+  <img src="public/logo.svg" alt="AI Movie Recommendation Platform logo" width="140" height="140" />
+</p>
 
+<h1 align="center">AI Movie Recommendation Platform</h1>
+
+<p align="center">
 A production-deployed Netflix-style streaming UI with GPT-powered movie discovery — built end-to-end in React, Redux Toolkit, Firebase Auth, and the TMDB API, backed by a custom Node service that bridges OpenAI and TMDB.
+</p>
 
 **Live demo →** https://netflix-gpt-en39.onrender.com/
 

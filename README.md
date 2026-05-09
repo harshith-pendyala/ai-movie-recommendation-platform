@@ -1,18 +1,62 @@
-# Netflix GPT | [Live demo](https://netflix-gpt-en39.onrender.com/)
+# AI Movie Recommendation Platform
 
-- Create React App
-- Tailwind CSS
-- Routing of App using React-Router-Dom
-- Login Form and Sign-Up form
-- Form Validation using RegEx
-- UseRef Hook
-- Firebase Setup
-- Hosting App on Firebase
-- Authenticating users using Firebase by creating account
-- Redux store to save signed in user
-- Implemented sign out
-- BugFix - No access to site without proper Authentication
-- Unsubscribe to onAuthStateChanged when compoenet unmounts
-- fetched data from TMDB API and update store
-- customHook to abstract components 
+A production-deployed Netflix-style streaming UI with GPT-powered movie discovery — built end-to-end in React, Redux Toolkit, Firebase Auth, and the TMDB API, backed by a custom Node service that bridges OpenAI and TMDB.
 
+**Live demo →** https://netflix-gpt-en39.onrender.com/
+
+---
+
+## What it demonstrates
+
+- **Modern React SPA architecture** — functional components, custom hooks, and a clean separation between data, presentation, and routing.
+- **Global state with Redux Toolkit** — slices for user, movies, GPT search, and language config; selectors drive every screen.
+- **Auth + protected routes** — Firebase email/password sign-in/sign-up, validation, session persistence via `onAuthStateChanged`, and conditional routing.
+- **AI integration** — natural-language movie search hits a backend GPT endpoint, parses the response, and fans out to TMDB to fetch real metadata in parallel via `Promise.all`.
+- **Reusable data hooks** — `useNowPlayingMovies`, `usePopularMovies`, `useTopRatedMovies`, `useUpcomingMovies`, `useMovieTrailer` encapsulate fetch + dispatch logic.
+- **Multi-language UI** — language slice + lookup table powers the GPT search experience in multiple locales.
+- **Responsive design** — Tailwind-driven layouts that adapt from mobile through desktop.
+- **Shipping discipline** — environment-secured API keys, CI/CD via GitHub Actions, hosted deployment.
+
+## Tech stack
+
+| Layer        | Tools                                                       |
+| ------------ | ----------------------------------------------------------- |
+| Frontend     | React 18, React Router 6, Redux Toolkit, React-Redux        |
+| Styling      | Tailwind CSS                                                |
+| Auth         | Firebase Authentication                                     |
+| Data         | TMDB REST API, custom GPT proxy service                     |
+| Tooling      | Create React App, GitHub Actions, Firebase Hosting / Render |
+
+## Feature tour
+
+- **Auth flow** — sign-up / sign-in form with input validation, error handling, and automatic redirect to the browse experience on success.
+- **Browse page** — hero video with trailer autoplay over a featured title, plus horizontal rows for *Now Playing*, *Popular*, *Top Rated*, and *Upcoming*.
+- **GPT Search** — prompt-driven discovery (e.g. *"feel-good sci-fi from the 90s"*); GPT returns a curated list, the app resolves each title against TMDB, and surfaces the matching posters and metadata.
+- **Language switcher** — toggle the GPT search UI between supported languages without a reload.
+
+## Engineering notes
+
+- Routing is centralized in `App.js` with two top-level routes; auth state in Redux gates the browse experience.
+- Movie fetches live in custom hooks, keeping components declarative and easy to test.
+- The GPT search dispatches a single async chain — fetch GPT suggestions → split → parallel TMDB lookups — and surfaces a loading state throughout.
+- Secrets (Firebase, backend URL) are read from environment variables; nothing sensitive ships in the bundle.
+
+## Run locally
+
+```bash
+git clone <repo-url>
+cd ai-movie-recommendation-platform
+npm ci
+npm start
+```
+
+Required environment variables (`.env`):
+
+```
+REACT_APP_FIREBASE_API_KEY=...
+REACT_APP_SERVER_URL=...   # backend that proxies OpenAI + TMDB
+```
+
+## About me
+
+Built by Harshith Pendyala as a hands-on study in shipping a real product: auth, third-party APIs, AI integration, state management, and deployment — the whole pipeline, not just the UI.
